@@ -10,14 +10,14 @@ export class OrderService {
   constructor(private http: HttpClient) { }
 
   getSummary() {
-  return this.http.get<OrderSummary>(`${this.baseUrl}/summary`);
-}
+    return this.http.get<OrderSummary>(`${this.baseUrl}/summary`);
+  }
 
-getRevenueByDate() {
-  return this.http.get<RevenueData[]>(`${this.baseUrl}/date-wise`);
-}
+  getRevenueByDate() {
+    return this.http.get<RevenueData[]>(`${this.baseUrl}/date-wise`);
+  }
 
-getRevenueByDepartment() {
-  return this.http.get<any[]>(`${this.baseUrl}/department-wise`);
-}
+  getRevenueByDepartment() {
+    return this.http.get<any[]>(`${this.baseUrl}/department-wise`);
+  }
 }

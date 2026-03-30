@@ -24,13 +24,11 @@ import {
 })
 export class DashboardComponent implements OnInit, OnDestroy {
 
-  // 🔹 Summary Data
   totalProduction = 0;
   totalDefects = 0;
   totalOrders = 0;
   totalRevenue = 0;
 
-  // 🔹 Chart Types
   productionLineChart!: ChartConfiguration<'line'>['data'];
   departmentBarChart!: ChartConfiguration<'bar'>['data'];
   revenueLineChart!: ChartConfiguration<'line'>['data'];
@@ -56,8 +54,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.loadDashboard();
 
-    // 🔹 Auto refresh every 60 sec (production-safe)
-    this.refreshSub = interval(60000).subscribe(() => {
+    // Auto refresh in every 5 Min
+    this.refreshSub = interval(5 * 60 * 1000).subscribe(() => {
       this.loadDashboard();
     });
   }
@@ -84,13 +82,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
         this.isLoading = false;
 
-        // 🔹 Summary
         this.totalProduction = res.prodSummary.totalProduction;
         this.totalDefects = res.prodSummary.totalDefects;
         this.totalOrders = res.orderSummary.totalOrders;
         this.totalRevenue = res.orderSummary.totalRevenue;
 
-        // 🔹 Production Line Chart
         this.productionLineChart = {
           labels: res.dateWise.map(d => d.date),
           datasets: [
@@ -101,7 +97,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
           ]
         };
 
-        // 🔹 Department Bar Chart
         this.departmentBarChart = {
           labels: res.deptWise.map(d => d.department),
           datasets: [
@@ -112,7 +107,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
           ]
         };
 
-        // 🔹 Revenue Line Chart
         this.revenueLineChart = {
           labels: res.revenueDate.map(d => d.date),
           datasets: [
@@ -123,7 +117,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
           ]
         };
 
-        // 🔹 Revenue by Department
         this.revenueDepartmentBarChart = {
           labels: res.revenueDept.map(d => d.department),
           datasets: [

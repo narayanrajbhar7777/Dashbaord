@@ -10,14 +10,14 @@ export class DashboardService {
   constructor(private http: HttpClient) { }
 
   getSummary() {
-  return this.http.get<ProductionSummary>(`${this.baseUrl}/summary`);
-}
+    return this.http.get<ProductionSummary>(`${this.baseUrl}/summary`);
+  }
 
-getDateWise() {
-  return this.http.get<DateWiseProduction[]>(`${this.baseUrl}/date-wise`);
-}
+  getDateWise() {
+    return this.http.get<DateWiseProduction[]>(`${this.baseUrl}/date-wise`);
+  }
 
-getDepartmentWise() {
-  return this.http.get<DepartmentProduction[]>(`${this.baseUrl}/department-wise`);
-}
+  getDepartmentWise() {
+    return this.http.get<DepartmentProduction[]>(`${this.baseUrl}/department-wise`);
+  }
 }
