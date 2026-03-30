@@ -1,68 +1,100 @@
-<div class="row mb-4">
-  <div class="col-md-3">
-    <div class="card text-center p-3 bg-primary text-white">
-      <h5>Total Production</h5>
-      <h2>{{ totalProduction }}</h2>
-    </div>
-  </div>
-  <div class="col-md-3">
-    <div class="card text-center p-3 bg-danger text-white">
-      <h5>Total Defects</h5>
-      <h2>{{ totalDefects }}</h2>
-    </div>
-  </div>
-  <div class="col-md-3">
-    <div class="card text-center p-3 bg-success text-white">
-      <h5>Total Orders</h5>
-      <h2>{{ totalOrders }}</h2>
-    </div>
-  </div>
-  <div class="col-md-3">
-    <div class="card text-center p-3 bg-warning text-dark">
-      <h5>Total Revenue</h5>
-      <h2>{{ totalRevenue | currency }}</h2>
-    </div>
-  </div>
+<!-- 🔹 Loading -->
+<div *ngIf="isLoading" class="text-center mt-5">
+  <h4>Loading dashboard...</h4>
 </div>
 
-<div class="row">
-  <div class="col-md-6 mb-4">
-    <div class="card p-3">
-      <h5>Production Trend (Date-wise)</h5>
-      <canvas baseChart [data]="productionLineChart" [type]="'line'"></canvas>
-    </div>
-  </div>
-  <div class="col-md-6 mb-4">
-    <div class="card p-3">
-      <h5>Department Production</h5>
-      <canvas baseChart [data]="departmentBarChart" [type]="'bar'"></canvas>
-    </div>
-  </div>
+<!-- 🔹 Error -->
+<div *ngIf="errorMessage" class="alert alert-danger text-center">
+  {{ errorMessage }}
 </div>
 
-<div class="row">
-  <div class="col-md-6 mb-4">
-    <div class="card p-3">
-      <h5>Revenue Trend (Date-wise)</h5>
-      <canvas baseChart [data]="revenueLineChart" [type]="'line'"></canvas>
+<!-- 🔹 Dashboard -->
+<div *ngIf="!isLoading && !errorMessage">
+
+  <!-- 🔹 Summary Cards -->
+  <div class="row mb-4">
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card text-center p-3 bg-primary text-white shadow">
+        <h6>Total Production</h6>
+        <h2>{{ totalProduction }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card text-center p-3 bg-danger text-white shadow">
+        <h6>Total Defects</h6>
+        <h2>{{ totalDefects }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card text-center p-3 bg-success text-white shadow">
+        <h6>Total Orders</h6>
+        <h2>{{ totalOrders }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card text-center p-3 bg-warning text-dark shadow">
+        <h6>Total Revenue</h6>
+        <h2>{{ totalRevenue | currency: "INR" }}</h2>
+      </div>
     </div>
   </div>
-  <div class="col-md-6 mb-4">
-    <div class="card p-3">
-      <h5>Revenue by Department</h5>
-      <canvas baseChart [data]="revenueDepartmentBarChart" [type]="'bar'"></canvas>
+
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      <div class="card p-3 shadow">
+        <h5>Production Trend (Daily)</h5>
+        <canvas baseChart [data]="productionLineChart" [type]="'line'">
+        </canvas>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card p-3 shadow">
+        <h5>Production by Department</h5>
+        <canvas baseChart [data]="departmentBarChart" [type]="'bar'"> </canvas>
+      </div>
     </div>
   </div>
-  <div class="col-md-6 mb-4">
-    <div class="card p-3">
-      <h5>Revenue by Department</h5>
-      <canvas baseChart [data]="revenueDepartmentBarChart" [type]="'doughnut'"></canvas>
+
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      <div class="card p-3 shadow">
+        <h5>Revenue Trend (Daily)</h5>
+        <canvas baseChart [data]="revenueLineChart" [type]="'line'"> </canvas>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card p-3 shadow">
+        <h5>Revenue by Department (Bar)</h5>
+        <canvas baseChart [data]="revenueDepartmentBarChart" [type]="'bar'">
+        </canvas>
+      </div>
     </div>
   </div>
-  <div class="col-md-6 mb-4">
-    <div class="card p-3">
-      <h5>Revenue by Department</h5>
-      <canvas baseChart [data]="revenueDepartmentBarChart" [type]="'pie'"></canvas>
+
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      <div class="card p-3 shadow">
+        <h5>Revenue Distribution (Doughnut)</h5>
+        <canvas
+          baseChart
+          [data]="revenueDepartmentBarChart"
+          [type]="'doughnut'"
+        >
+        </canvas>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card p-3 shadow">
+        <h5>Revenue Share (Pie Chart)</h5>
+        <canvas baseChart [data]="revenueDepartmentBarChart" [type]="'pie'">
+        </canvas>
+      </div>
     </div>
   </div>
 </div>

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { DateWiseProduction, DepartmentProduction, ProductionSummary } from '../models/dashboard.model';
 
 @Injectable({ providedIn: 'root' })
 export class DashboardService {
@@ -8,15 +9,15 @@ export class DashboardService {
 
   constructor(private http: HttpClient) { }
 
-  getDateWise(): Observable<any> {
-    return this.http.get(`${this.baseUrl}/date-wise`);
-  }
+  getSummary() {
+  return this.http.get<ProductionSummary>(`${this.baseUrl}/summary`);
+}
 
-  getDepartmentWise(): Observable<any> {
-    return this.http.get(`${this.baseUrl}/department-wise`);
-  }
+getDateWise() {
+  return this.http.get<DateWiseProduction[]>(`${this.baseUrl}/date-wise`);
+}
 
-  getSummary(): Observable<any> {
-    return this.http.get(`${this.baseUrl}/summary`);
-  }
+getDepartmentWise() {
+  return this.http.get<DepartmentProduction[]>(`${this.baseUrl}/department-wise`);
+}
 }
