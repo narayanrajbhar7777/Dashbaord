@@ -1,0 +1,68 @@
+<div class="row mb-4">
+  <div class="col-md-3">
+    <div class="card text-center p-3 bg-primary text-white">
+      <h5>Total Production</h5>
+      <h2>{{ totalProduction }}</h2>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center p-3 bg-danger text-white">
+      <h5>Total Defects</h5>
+      <h2>{{ totalDefects }}</h2>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center p-3 bg-success text-white">
+      <h5>Total Orders</h5>
+      <h2>{{ totalOrders }}</h2>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center p-3 bg-warning text-dark">
+      <h5>Total Revenue</h5>
+      <h2>{{ totalRevenue | currency }}</h2>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6 mb-4">
+    <div class="card p-3">
+      <h5>Production Trend (Date-wise)</h5>
+      <canvas baseChart [data]="productionLineChart" [type]="'line'"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6 mb-4">
+    <div class="card p-3">
+      <h5>Department Production</h5>
+      <canvas baseChart [data]="departmentBarChart" [type]="'bar'"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6 mb-4">
+    <div class="card p-3">
+      <h5>Revenue Trend (Date-wise)</h5>
+      <canvas baseChart [data]="revenueLineChart" [type]="'line'"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6 mb-4">
+    <div class="card p-3">
+      <h5>Revenue by Department</h5>
+      <canvas baseChart [data]="revenueDepartmentBarChart" [type]="'bar'"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6 mb-4">
+    <div class="card p-3">
+      <h5>Revenue by Department</h5>
+      <canvas baseChart [data]="revenueDepartmentBarChart" [type]="'doughnut'"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6 mb-4">
+    <div class="card p-3">
+      <h5>Revenue by Department</h5>
+      <canvas baseChart [data]="revenueDepartmentBarChart" [type]="'pie'"></canvas>
+    </div>
+  </div>
+</div>
